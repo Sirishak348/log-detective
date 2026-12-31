@@ -1,0 +1,19 @@
+# Log files and generated reports
+logs/
+reports/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets and environment files
+.env
+.streamlit/secrets.toml
+
+# Backup files
+*.bak
