@@ -128,6 +128,11 @@ with st.sidebar:
     st.divider()
     st.subheader("🔎 Filters")
 
+    def _clear_filters() -> None:
+        """Callback: resets filter widgets before the next script run."""
+        st.session_state["level_filter"] = []
+        st.session_state["keyword_filter"] = ""
+
     level_filter = st.multiselect(
         "Severity levels",
         options=["INFO", "WARNING", "ERROR", "CRITICAL"],
@@ -144,12 +149,15 @@ with st.sidebar:
         key="keyword_filter",
     )
 
-    # Reset filters button
+    # Show the Clear Filters button only when at least one filter is active.
+    # The on_click callback runs before the next re-render, so it safely
+    # writes to session_state before the widgets above are instantiated again.
     if level_filter or keyword_filter.strip():
-        if st.button("✖ Clear filters", use_container_width=True):
-            st.session_state["level_filter"] = []
-            st.session_state["keyword_filter"] = ""
-            st.rerun()
+        st.button(
+            "✖ Clear filters",
+            on_click=_clear_filters,
+            use_container_width=True,
+        )
 
     st.divider()
     st.caption("Log Detective · CLI also available\n`python main.py --help`")
